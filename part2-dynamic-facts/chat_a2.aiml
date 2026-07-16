@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="1.0.1" encoding="UTF-8">
+
+  <!-- ===================== GREETINGS ===================== -->
+  <category>
+    <pattern>HI</pattern>
+    <template>Hello! You can teach me facts like: ALI IS A MALE, TARIQ IS PARENT OF ALI, ALI WAS BORN IN 1975, or ALI IS MARRIED TO AYESHA. You can also ask me queries like WHO IS THE FATHER OF ALI.</template>
+  </category>
+
+  <category>
+    <pattern>HELLO</pattern>
+    <template>Hi! Tell me a fact or ask me a question about the family.</template>
+  </category>
+
+  <category>
+    <pattern>HELP</pattern>
+    <template>To add facts say things like: ALI IS A MALE, AYESHA IS A FEMALE, TARIQ IS PARENT OF ALI, ALI WAS BORN IN 1975, ALI IS MARRIED TO AYESHA. To query say: WHO IS THE FATHER OF ALI, WHO ARE THE CHILDREN OF TARIQ, etc.</template>
+  </category>
+
+  <category>
+    <pattern>BYE</pattern>
+    <template>Goodbye! All the facts you told me have been saved.</template>
+  </category>
+
+  <!-- ===================== ADD MALE FACT ===================== -->
+  <category>
+    <pattern>* IS A MALE</pattern>
+    <template>
+      <set name="fact_type">male</set>
+      <set name="person1"><star/></set>
+      <set name="action">add_fact</set>
+      Got it! I will remember that <star/> is a male.
+    </template>
+  </category>
+
+  <category>
+    <pattern>* IS MALE</pattern>
+    <template>
+      <set name="fact_type">male</set>
+      <set name="person1"><star/></set>
+      <set name="action">add_fact</set>
+      Got it! I will remember that <star/> is a male.
+    </template>
+  </category>
+
+  <category>
+    <pattern>ADD MALE *</pattern>
+    <template>
+      <set name="fact_type">male</set>
+      <set name="person1"><star/></set>
+      <set name="action">add_fact</set>
+      Got it! I will remember that <star/> is a male.
+    </template>
+  </category>
+
+  <!-- ===================== ADD FEMALE FACT ===================== -->
+  <category>
+    <pattern>* IS A FEMALE</pattern>
+    <template>
+      <set name="fact_type">female</set>
+      <set name="person1"><star/></set>
+      <set name="action">add_fact</set>
+      Got it! I will remember that <star/> is a female.
+    </template>
+  </category>
+
+  <category>
+    <pattern>* IS FEMALE</pattern>
+    <template>
+      <set name="fact_type">female</set>
+      <set name="person1"><star/></set>
+      <set name="action">add_fact</set>
+      Got it! I will remember that <star/> is a female.
+    </template>
+  </category>
+
+  <category>
+    <pattern>ADD FEMALE *</pattern>
+    <template>
+      <set name="fact_type">female</set>
+      <set name="person1"><star/></set>
+      <set name="action">add_fact</set>
+      Got it! I will remember that <star/> is a female.
+    </template>
+  </category>
+
+  <!-- ===================== ADD PARENT FACT ===================== -->
+  <category>
+    <pattern>* IS PARENT OF *</pattern>
+    <template>
+      <set name="fact_type">parent</set>
+      <set name="person1"><star/></set>
+      <set name="person2"><star index="2"/></set>
+      <set name="action">add_fact</set>
+      Got it! I will remember that <star/> is a parent of <star index="2"/>.
+    </template>
+  </category>
+
+  <category>
+    <pattern>* IS THE PARENT OF *</pattern>
+    <template>
+      <set name="fact_type">parent</set>
+      <set name="person1"><star/></set>
+      <set name="person2"><star index="2"/></set>
+      <set name="action">add_fact</set>
+      Got it! I will remember that <star/> is a parent of <star index="2"/>.
+    </template>
+  </category>
+
+  <category>
+    <pattern>* IS FATHER OF *</pattern>
+    <template>
+      <set name="fact_type">parent</set>
+      <set name="person1"><star/></set>
+      <set name="person2"><star index="2"/></set>
+      <set name="action">add_fact</set>
+      Got it! I will add <star/> as parent of <star index="2"/>. Make sure to also tell me <star/> is a male.
+    </template>
+  </category>
+
+  <category>
+    <pattern>* IS THE FATHER OF *</pattern>
+    <template>
+      <set name="fact_type">parent</set>
+      <set name="person1"><star/></set>
+      <set name="person2"><star index="2"/></set>
+      <set name="action">add_fact</set>
+      Got it! I will add <star/> as parent of <star index="2"/>. Make sure to also tell me <star/> is a male.
+    </template>
+  </category>
+
+  <category>
+    <pattern>* IS MOTHER OF *</pattern>
+    <template>
+      <set name="fact_type">parent</set>
+      <set name="person1"><star/></set>
+      <set name="person2"><star index="2"/></set>
+      <set name="action">add_fact</set>
+      Got it! I will add <star/> as parent of <star index="2"/>. Make sure to also tell me <star/> is a female.
+    </template>
+  </category>
+
+  <category>
+    <pattern>* IS THE MOTHER OF *</pattern>
+    <template>
+      <set name="fact_type">parent</set>
+      <set name="person1"><star/></set>
+      <set name="person2"><star index="2"/></set>
+      <set name="action">add_fact</set>
+      Got it! I will add <star/> as parent of <star index="2"/>. Make sure to also tell me <star/> is a female.
+    </template>
+  </category>
+
+  <!-- ===================== ADD DOB FACT ===================== -->
+  <category>
+    <pattern>* WAS BORN IN *</pattern>
+    <template>
+      <set name="fact_type">dob</set>
+      <set name="person1"><star/></set>
+      <set name="person2"><star index="2"/></set>
+      <set name="action">add_fact</set>
+      Got it! I will remember that <star/> was born in <star index="2"/>.
+    </template>
+  </category>
+
+  <category>
+    <pattern>* IS BORN IN *</pattern>
+    <template>
+      <set name="fact_type">dob</set>
+      <set name="person1"><star/></set>
+      <set name="person2"><star index="2"/></set>
+      <set name="action">add_fact</set>
+      Got it! I will remember that <star/> was born in <star index="2"/>.
+    </template>
+  </category>
+
+  <category>
+    <pattern>DATE OF BIRTH OF * IS *</pattern>
+    <template>
+      <set name="fact_type">dob</set>
+      <set name="person1"><star/></set>
+      <set name="person2"><star index="2"/></set>
+      <set name="action">add_fact</set>
+      Got it! I will remember that <star/> was born in <star index="2"/>.
+    </template>
+  </category>
+
+  <category>
+    <pattern>* DOB IS *</pattern>
+    <template>
+      <set name="fact_type">dob</set>
+      <set name="person1"><star/></set>
+      <set name="person2"><star index="2"/></set>
+      <set name="action">add_fact</set>
+      Got it! I will remember that <star/> was born in <star index="2"/>.
+    </template>
+  </category>
+
+  <!-- ===================== ADD MARRIED FACT ===================== -->
+  <category>
+    <pattern>* IS MARRIED TO *</pattern>
+    <template>
+      <set name="fact_type">married</set>
+      <set name="person1"><star/></set>
+      <set name="person2"><star index="2"/></set>
+      <set name="action">add_fact</set>
+      Got it! I will remember that <star/> is married to <star index="2"/>.
+    </template>
+  </category>
+
+
+  <category>
+    <pattern>* AND * ARE MARRIED</pattern>
+    <template>
+      <set name="fact_type">married</set>
+      <set name="person1"><star/></set>
+      <set name="person2"><star index="2"/></set>
+      <set name="action">add_fact</set>
+      Got it! I will remember that <star/> and <star index="2"/> are married.
+    </template>
+  </category>
+
+  <!-- ===================== QUERY PATTERNS (from A1) ===================== -->
+  <category>
+    <pattern>WHO IS THE FATHER OF *</pattern>
+    <template><set name="relation">father</set><set name="person"><star/></set><set name="query_type">single</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>WHO IS THE MOTHER OF *</pattern>
+    <template><set name="relation">mother</set><set name="person"><star/></set><set name="query_type">single</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>WHO ARE THE PARENTS OF *</pattern>
+    <template><set name="relation">parent</set><set name="person"><star/></set><set name="query_type">multi</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>WHO ARE THE CHILDREN OF *</pattern>
+    <template><set name="relation">child</set><set name="person"><star/></set><set name="query_type">multi</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>WHO ARE THE SIBLINGS OF *</pattern>
+    <template><set name="relation">sibling</set><set name="person"><star/></set><set name="query_type">multi</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>WHO IS THE BROTHER OF *</pattern>
+    <template><set name="relation">brother</set><set name="person"><star/></set><set name="query_type">multi</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>WHO IS THE SISTER OF *</pattern>
+    <template><set name="relation">sister</set><set name="person"><star/></set><set name="query_type">multi</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>WHO ARE THE GRANDPARENTS OF *</pattern>
+    <template><set name="relation">grandparent</set><set name="person"><star/></set><set name="query_type">multi</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>WHO IS THE GRANDFATHER OF *</pattern>
+    <template><set name="relation">grandfather</set><set name="person"><star/></set><set name="query_type">single</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>WHO IS THE GRANDMOTHER OF *</pattern>
+    <template><set name="relation">grandmother</set><set name="person"><star/></set><set name="query_type">single</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>WHO ARE THE GRANDCHILDREN OF *</pattern>
+    <template><set name="relation">grandchild</set><set name="person"><star/></set><set name="query_type">multi</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>WHO IS THE UNCLE OF *</pattern>
+    <template><set name="relation">uncle</set><set name="person"><star/></set><set name="query_type">multi</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>WHO IS THE AUNT OF *</pattern>
+    <template><set name="relation">aunt</set><set name="person"><star/></set><set name="query_type">multi</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>WHO ARE THE COUSINS OF *</pattern>
+    <template><set name="relation">cousin</set><set name="person"><star/></set><set name="query_type">multi</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>WHO IS MARRIED TO *</pattern>
+    <template><set name="relation">spouse</set><set name="person"><star/></set><set name="query_type">single</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>WHEN WAS * BORN</pattern>
+    <template><set name="relation">dob</set><set name="person"><star/></set><set name="query_type">dob</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>WHO ARE THE ANCESTORS OF *</pattern>
+    <template><set name="relation">ancestor</set><set name="person"><star/></set><set name="query_type">multi</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>WHO ARE THE DESCENDANTS OF *</pattern>
+    <template><set name="relation">descendant</set><set name="person"><star/></set><set name="query_type">multi</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>IS * THE FATHER OF *</pattern>
+    <template><set name="relation">father</set><set name="person2"><star/></set><set name="person"><star index="2"/></set><set name="query_type">verify</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>IS * THE MOTHER OF *</pattern>
+    <template><set name="relation">mother</set><set name="person2"><star/></set><set name="person"><star index="2"/></set><set name="query_type">verify</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>IS * THE GRANDFATHER OF *</pattern>
+    <template><set name="relation">grandfather</set><set name="person2"><star/></set><set name="person"><star index="2"/></set><set name="query_type">verify</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>IS * THE BROTHER OF *</pattern>
+    <template><set name="relation">brother</set><set name="person2"><star/></set><set name="person"><star index="2"/></set><set name="query_type">verify</set><set name="action">query</set></template>
+  </category>
+
+  <!-- without THE -->
+  <category>
+    <pattern>WHO IS FATHER OF *</pattern>
+    <template><set name="relation">father</set><set name="person"><star/></set><set name="query_type">single</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>WHO IS MOTHER OF *</pattern>
+    <template><set name="relation">mother</set><set name="person"><star/></set><set name="query_type">single</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>WHO ARE CHILDREN OF *</pattern>
+    <template><set name="relation">child</set><set name="person"><star/></set><set name="query_type">multi</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>WHO ARE COUSINS OF *</pattern>
+    <template><set name="relation">cousin</set><set name="person"><star/></set><set name="query_type">multi</set><set name="action">query</set></template>
+  </category>
+  <category>
+    <pattern>WHO IS COUSIN OF *</pattern>
+    <template><set name="relation">cousin</set><set name="person"><star/></set><set name="query_type">multi</set><set name="action">query</set></template>
+  </category>
+
+  <!-- ===================== SHOW ALL FACTS ===================== -->
+  <category>
+    <pattern>SHOW FACTS</pattern>
+    <template><set name="action">show_facts</set>Fetching all facts from the knowledge base...</template>
+  </category>
+
+  <category>
+    <pattern>SHOW ALL FACTS</pattern>
+    <template><set name="action">show_facts</set>Fetching all facts from the knowledge base...</template>
+  </category>
+
+  <category>
+    <pattern>WHAT DO YOU KNOW</pattern>
+    <template><set name="action">show_facts</set>Here is what I know so far...</template>
+  </category>
+
+  <!-- ===================== FALLBACK ===================== -->
+  <category>
+    <pattern>*</pattern>
+    <template>I did not understand that. To add a fact say: ALI IS A MALE, TARIQ IS PARENT OF ALI, ALI WAS BORN IN 1975, or ALI IS MARRIED TO AYESHA. To query say: WHO IS THE FATHER OF ALI.</template>
+  </category>
+
+</aiml>
